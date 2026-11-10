@@ -99,7 +99,7 @@ function Index() {
       </section>
 
       {/* Pillars */}
-      <section id="pillars" className="relative z-10 mx-auto max-w-6xl px-6 py-20 md:py-28">
+      <section id="pillars" className="relative z-10 mx-auto max-w-6xl px-5 py-14 sm:px-6 md:py-28">
         <div className="reveal text-center">
           <p className="text-xs uppercase tracking-[0.3em] sm:text-sm sm:tracking-[0.4em] text-primary">The three pillars</p>
           <h2 className="mt-4 text-3xl font-bold sm:text-4xl md:text-5xl">Built on what matters most</h2>
@@ -107,15 +107,15 @@ function Index() {
         <div className="mt-16 grid gap-6 md:grid-cols-3">
           {pillars.map((p, i) => (
             <div key={p.t} className="reveal group relative overflow-hidden border border-border bg-card" style={{ transitionDelay: `${i * 120}ms` }}>
-              <div className="relative aspect-[4/5] overflow-hidden">
+              <div className="relative aspect-[4/3] overflow-hidden md:aspect-[4/5]">
                 <img src={p.img} alt={p.t} loading="lazy" width={896} height={1152} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
-                <span className="text-gold absolute left-6 top-6 font-display text-5xl font-black">{p.n}</span>
+                <span className="text-gold absolute left-4 top-4 font-display text-4xl font-black md:left-6 md:top-6 md:text-5xl">{p.n}</span>
               </div>
-              <div className="relative -mt-16 p-8">
-                <h3 className="text-2xl font-bold tracking-wide">{p.t}</h3>
-                <div className="bg-gold mt-4 h-px w-12 transition-all duration-500 group-hover:w-full" />
-                <p className="mt-6 leading-relaxed text-muted-foreground">{p.d}</p>
+              <div className="relative -mt-10 p-6 md:-mt-16 md:p-8">
+                <h3 className="text-xl font-bold tracking-wide md:text-2xl">{p.t}</h3>
+                <div className="bg-gold mt-3 h-px w-12 transition-all duration-500 group-hover:w-full md:mt-4" />
+                <p className="mt-4 leading-relaxed text-muted-foreground md:mt-6">{p.d}</p>
               </div>
             </div>
           ))}
@@ -123,7 +123,7 @@ function Index() {
       </section>
 
       {/* Quote */}
-      <section className="relative z-10 overflow-hidden border-y border-border py-24 md:py-40">
+      <section className="relative z-10 overflow-hidden border-y border-border py-16 md:py-40">
         <img src={crowdImg} alt="F3 crowd with hands raised" loading="lazy" width={1920} height={1088} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-background/75" />
         <blockquote className="reveal relative mx-auto max-w-4xl px-6 text-center">
@@ -135,7 +135,7 @@ function Index() {
       </section>
 
       {/* Journey */}
-      <section className="relative z-10 mx-auto max-w-6xl px-6 py-20 md:py-28">
+      <section className="relative z-10 mx-auto max-w-6xl px-5 py-14 sm:px-6 md:py-28">
         <div className="reveal">
           <p className="text-xs uppercase tracking-[0.3em] sm:text-sm sm:tracking-[0.4em] text-primary">The journey</p>
           <h2 className="mt-4 max-w-xl text-3xl font-bold sm:text-4xl md:text-5xl">Not a one-time event. A lifelong upgrade.</h2>
@@ -152,7 +152,7 @@ function Index() {
       </section>
 
       {/* CTA */}
-      <section id="join" className="relative z-10 px-6 pb-20 md:pb-28">
+      <section id="join" className="relative z-10 px-5 pb-14 sm:px-6 md:pb-28">
         <div className="reveal glow-gold mx-auto max-w-4xl border border-primary bg-card p-8 text-center sm:p-12 md:p-20">
           <h2 className="text-3xl font-black sm:text-4xl md:text-6xl">Your next chapter <span className="text-gold">starts here</span></h2>
           <p className="mx-auto mt-6 max-w-lg text-muted-foreground">Be part of the next F3 gathering. Come as you are — leave stronger in body, wealth and spirit.</p>
