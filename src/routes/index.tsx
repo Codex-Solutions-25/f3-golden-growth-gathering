@@ -1,23 +1,149 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
+import logo from "@/assets/f3-logo.png.asset.json";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "F3 — Fitness, Finance, Faith | Transform Every Area of Life" },
+      { name: "description", content: "F3 is a recurring gathering helping people grow in fitness, finance and faith — and transform every other part of their lives." },
+      { property: "og:title", content: "F3 — Fitness, Finance, Faith" },
+      { property: "og:description", content: "Strengthen your body, build your wealth, deepen your faith. Join the next F3 event." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const pillars = [
+  { n: "01", t: "Fitness", d: "Your body carries your purpose. Train with discipline, build energy and habits that last far beyond the event." },
+  { n: "02", t: "Finance", d: "Learn to earn, save, invest and give wisely. Break cycles and build a legacy for the people you love." },
+  { n: "03", t: "Faith", d: "Anchor your life in something greater. Find clarity, peace and the courage to walk boldly in your calling." },
+];
+
+const steps = [
+  { t: "Show up", d: "Gather with people who refuse to settle." },
+  { t: "Get equipped", d: "Practical sessions from coaches, mentors and leaders." },
+  { t: "Commit", d: "Leave with clear goals and real accountability." },
+  { t: "Return stronger", d: "Every edition builds on the last. Growth compounds." },
+];
+
 function Index() {
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")),
+      { threshold: 0.15 },
+    );
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="relative overflow-hidden">
+      {/* Intro */}
+      <div className="intro-overlay fixed inset-0 z-50 flex items-center justify-center bg-background">
+        <img src={logo.url} alt="" className="intro-logo w-48 md:w-64" />
+      </div>
+
+      {/* Sparks */}
+      <div aria-hidden className="pointer-events-none fixed inset-0 z-0">
+        {Array.from({ length: 22 }).map((_, i) => (
+          <span
+            key={i}
+            className="spark absolute bottom-0 h-1 w-1 rounded-full bg-primary"
+            style={{ left: `${(i * 37) % 100}%`, animationDuration: `${8 + (i % 7) * 2}s`, animationDelay: `${(i % 9) * 1.1}s` }}
+          />
+        ))}
+      </div>
+
+      <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
+        <img src={logo.url} alt="F3 logo" className="h-10" />
+        <a href="#join" className="border border-primary px-5 py-2 text-sm uppercase tracking-[0.2em] text-primary transition hover:bg-primary hover:text-primary-foreground">
+          Join F3
+        </a>
+      </header>
+
+      {/* Hero */}
+      <section className="relative z-10 mx-auto grid min-h-[85vh] max-w-6xl items-center gap-12 px-6 md:grid-cols-2">
+        <div>
+          <p className="rise text-sm uppercase tracking-[0.4em] text-primary" style={{ animationDelay: "2.3s" }}>A recurring movement</p>
+          <h1 className="rise mt-6 text-5xl font-black leading-tight md:text-7xl" style={{ animationDelay: "2.45s" }}>
+            Fitness.<br />Finance.<br /><span className="text-gold shimmer">Faith.</span>
+          </h1>
+          <p className="rise mt-6 max-w-md text-lg text-muted-foreground" style={{ animationDelay: "2.6s" }}>
+            Three foundations. One transformed life. When you strengthen your body, your wealth and your spirit, everything else rises with them.
+          </p>
+          <div className="rise mt-10 flex flex-wrap gap-4" style={{ animationDelay: "2.75s" }}>
+            <a href="#join" className="bg-gold glow-gold px-8 py-4 text-sm font-semibold uppercase tracking-[0.2em] text-primary-foreground transition hover:scale-105">Reserve your spot</a>
+            <a href="#pillars" className="border border-border px-8 py-4 text-sm uppercase tracking-[0.2em] transition hover:border-primary hover:text-primary">Discover more</a>
+          </div>
+        </div>
+        <div className="relative flex justify-center">
+          <div className="absolute inset-10 rounded-full bg-primary/20 blur-3xl" />
+          <img src={logo.url} alt="F3 gold lightning logo" className="float relative w-full max-w-md drop-shadow-2xl" />
+        </div>
+      </section>
+
+      {/* Pillars */}
+      <section id="pillars" className="relative z-10 mx-auto max-w-6xl px-6 py-28">
+        <div className="reveal text-center">
+          <p className="text-sm uppercase tracking-[0.4em] text-primary">The three pillars</p>
+          <h2 className="mt-4 text-4xl font-bold md:text-5xl">Built on what matters most</h2>
+        </div>
+        <div className="mt-16 grid gap-px bg-border md:grid-cols-3">
+          {pillars.map((p, i) => (
+            <div key={p.t} className="reveal group bg-background p-10 transition hover:bg-card" style={{ transitionDelay: `${i * 120}ms` }}>
+              <span className="text-gold font-display text-5xl font-black">{p.n}</span>
+              <h3 className="mt-6 text-2xl font-bold tracking-wide">{p.t}</h3>
+              <div className="bg-gold mt-4 h-px w-12 transition-all duration-500 group-hover:w-full" />
+              <p className="mt-6 leading-relaxed text-muted-foreground">{p.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Quote */}
+      <section className="relative z-10 border-y border-border bg-card py-28">
+        <blockquote className="reveal mx-auto max-w-4xl px-6 text-center">
+          <p className="font-display text-3xl leading-snug md:text-5xl">
+            “You don't rise to the level of your goals. You rise to the level of your <span className="text-gold">foundations</span>.”
+          </p>
+          <footer className="mt-8 text-sm uppercase tracking-[0.4em] text-muted-foreground">The F3 Promise</footer>
+        </blockquote>
+      </section>
+
+      {/* Journey */}
+      <section className="relative z-10 mx-auto max-w-6xl px-6 py-28">
+        <div className="reveal">
+          <p className="text-sm uppercase tracking-[0.4em] text-primary">The journey</p>
+          <h2 className="mt-4 max-w-xl text-4xl font-bold md:text-5xl">Not a one-time event. A lifelong upgrade.</h2>
+        </div>
+        <ol className="mt-16 grid gap-10 md:grid-cols-4">
+          {steps.map((s, i) => (
+            <li key={s.t} className="reveal border-t border-primary pt-6" style={{ transitionDelay: `${i * 120}ms` }}>
+              <span className="text-sm text-primary">Step {i + 1}</span>
+              <h3 className="mt-2 text-xl font-bold">{s.t}</h3>
+              <p className="mt-3 text-muted-foreground">{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* CTA */}
+      <section id="join" className="relative z-10 px-6 pb-28">
+        <div className="reveal glow-gold mx-auto max-w-4xl border border-primary bg-card p-12 text-center md:p-20">
+          <h2 className="text-4xl font-black md:text-6xl">Your next chapter <span className="text-gold">starts here</span></h2>
+          <p className="mx-auto mt-6 max-w-lg text-muted-foreground">Be part of the next F3 gathering. Come as you are — leave stronger in body, wealth and spirit.</p>
+          <a href="mailto:hello@f3event.com" className="bg-gold mt-10 inline-block px-10 py-4 text-sm font-semibold uppercase tracking-[0.2em] text-primary-foreground transition hover:scale-105">
+            Get event updates
+          </a>
+        </div>
+      </section>
+
+      <footer className="relative z-10 border-t border-border py-10 text-center text-sm text-muted-foreground">
+        © {new Date().getFullYear()} F3 · Fitness · Finance · Faith
+      </footer>
+    </main>
   );
 }
