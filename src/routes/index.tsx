@@ -1,6 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import logo from "@/assets/f3-logo.png.asset.json";
+import fitnessImg from "@/assets/pillar-fitness.jpg";
+import financeImg from "@/assets/pillar-finance.jpg";
+import faithImg from "@/assets/pillar-faith.jpg";
+import crowdImg from "@/assets/event-crowd.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -17,9 +21,9 @@ export const Route = createFileRoute("/")({
 });
 
 const pillars = [
-  { n: "01", t: "Fitness", d: "Your body carries your purpose. Train with discipline, build energy and habits that last far beyond the event." },
-  { n: "02", t: "Finance", d: "Learn to earn, save, invest and give wisely. Break cycles and build a legacy for the people you love." },
-  { n: "03", t: "Faith", d: "Anchor your life in something greater. Find clarity, peace and the courage to walk boldly in your calling." },
+  { n: "01", img: fitnessImg, t: "Fitness", d: "Your body carries your purpose. Train with discipline, build energy and habits that last far beyond the event." },
+  { n: "02", img: financeImg, t: "Finance", d: "Learn to earn, save, invest and give wisely. Break cycles and build a legacy for the people you love." },
+  { n: "03", img: faithImg, t: "Faith", d: "Anchor your life in something greater. Find clarity, peace and the courage to walk boldly in your calling." },
 ];
 
 const steps = [
@@ -66,7 +70,11 @@ function Index() {
 
       {/* Hero */}
       <section className="relative z-10 mx-auto grid min-h-[80svh] max-w-6xl items-center gap-12 px-6 py-12 md:py-0 md:grid-cols-2">
-        <div>
+        <div className="relative">
+          <div aria-hidden className="absolute -inset-x-6 -top-24 bottom-0 -z-10 md:hidden">
+            <img src={crowdImg} alt="" className="h-full w-full object-cover opacity-30" />
+            <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/70 to-background" />
+          </div>
           <p className="rise text-xs uppercase tracking-[0.3em] sm:text-sm sm:tracking-[0.4em] text-primary" style={{ animationDelay: "2.3s" }}>A recurring movement</p>
           <h1 className="rise mt-6 text-[2.75rem] font-black leading-tight sm:text-6xl md:text-7xl" style={{ animationDelay: "2.45s" }}>
             Fitness.<br />Finance.<br /><span className="text-gold shimmer">Faith.</span>
@@ -96,21 +104,29 @@ function Index() {
           <p className="text-xs uppercase tracking-[0.3em] sm:text-sm sm:tracking-[0.4em] text-primary">The three pillars</p>
           <h2 className="mt-4 text-3xl font-bold sm:text-4xl md:text-5xl">Built on what matters most</h2>
         </div>
-        <div className="mt-16 grid gap-px bg-border md:grid-cols-3">
+        <div className="mt-16 grid gap-6 md:grid-cols-3">
           {pillars.map((p, i) => (
-            <div key={p.t} className="reveal group bg-background p-8 md:p-10 transition hover:bg-card" style={{ transitionDelay: `${i * 120}ms` }}>
-              <span className="text-gold font-display text-5xl font-black">{p.n}</span>
-              <h3 className="mt-6 text-2xl font-bold tracking-wide">{p.t}</h3>
-              <div className="bg-gold mt-4 h-px w-12 transition-all duration-500 group-hover:w-full" />
-              <p className="mt-6 leading-relaxed text-muted-foreground">{p.d}</p>
+            <div key={p.t} className="reveal group relative overflow-hidden border border-border bg-card" style={{ transitionDelay: `${i * 120}ms` }}>
+              <div className="relative aspect-[4/5] overflow-hidden">
+                <img src={p.img} alt={p.t} loading="lazy" width={896} height={1152} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
+                <span className="text-gold absolute left-6 top-6 font-display text-5xl font-black">{p.n}</span>
+              </div>
+              <div className="relative -mt-16 p-8">
+                <h3 className="text-2xl font-bold tracking-wide">{p.t}</h3>
+                <div className="bg-gold mt-4 h-px w-12 transition-all duration-500 group-hover:w-full" />
+                <p className="mt-6 leading-relaxed text-muted-foreground">{p.d}</p>
+              </div>
             </div>
           ))}
         </div>
       </section>
 
       {/* Quote */}
-      <section className="relative z-10 border-y border-border bg-card py-20 md:py-28">
-        <blockquote className="reveal mx-auto max-w-4xl px-6 text-center">
+      <section className="relative z-10 overflow-hidden border-y border-border py-24 md:py-40">
+        <img src={crowdImg} alt="F3 crowd with hands raised" loading="lazy" width={1920} height={1088} className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-background/75" />
+        <blockquote className="reveal relative mx-auto max-w-4xl px-6 text-center">
           <p className="font-display text-2xl leading-snug sm:text-3xl md:text-5xl">
             “You don't rise to the level of your goals. You rise to the level of your <span className="text-gold">foundations</span>.”
           </p>
