@@ -1,4 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
+import { Lock, Play } from "lucide-react";
 import { useEffect } from "react";
 import logo from "@/assets/f3-logo.png.asset.json";
 import fitnessImg from "@/assets/pillar-fitness.jpg";
@@ -21,9 +23,9 @@ export const Route = createFileRoute("/")({
 });
 
 const pillars = [
-  { n: "01", img: fitnessImg, t: "Fitness", d: "Your body carries your purpose. Train with discipline, build energy and habits that last far beyond the event." },
-  { n: "02", img: financeImg, t: "Finance", d: "Learn to earn, save, invest and give wisely. Break cycles and build a legacy for the people you love." },
-  { n: "03", img: faithImg, t: "Faith", d: "Anchor your life in something greater. Find clarity, peace and the courage to walk boldly in your calling." },
+  { to: "/fitness" as const, n: "01", img: fitnessImg, t: "Fitness", d: "Your body carries your purpose. Train with discipline, build energy and habits that last far beyond the event." },
+  { to: "/finance" as const, n: "02", img: financeImg, t: "Finance", d: "Learn to earn, save, invest and give wisely. Break cycles and build a legacy for the people you love." },
+  { to: "/faith" as const, n: "03", img: faithImg, t: "Faith", d: "Anchor your life in something greater. Find clarity, peace and the courage to walk boldly in your calling." },
 ];
 
 const steps = [
@@ -61,12 +63,7 @@ function Index() {
         ))}
       </div>
 
-      <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <img src={logo.url} alt="F3 logo" className="h-10" />
-        <a href="#join" className="border border-primary px-4 py-2 text-xs uppercase tracking-[0.2em] sm:px-5 sm:text-sm text-primary transition hover:bg-primary hover:text-primary-foreground">
-          Join F3
-        </a>
-      </header>
+      <SiteHeader />
 
       {/* Hero */}
       <section className="relative z-10 mx-auto grid min-h-[80svh] max-w-6xl items-center gap-12 px-6 py-12 md:py-0 md:grid-cols-2">
@@ -106,7 +103,7 @@ function Index() {
         </div>
         <div className="mt-16 grid gap-6 md:grid-cols-3">
           {pillars.map((p, i) => (
-            <div key={p.t} className="reveal group relative overflow-hidden border border-border bg-card" style={{ transitionDelay: `${i * 120}ms` }}>
+            <Link to={p.to} key={p.t} className="reveal group relative block overflow-hidden border border-border bg-card" style={{ transitionDelay: `${i * 120}ms` }}>
               <div className="relative aspect-[4/3] overflow-hidden md:aspect-[4/5]">
                 <img src={p.img} alt={p.t} loading="lazy" width={896} height={1152} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
@@ -116,8 +113,9 @@ function Index() {
                 <h3 className="text-xl font-bold tracking-wide md:text-2xl">{p.t}</h3>
                 <div className="bg-gold mt-3 h-px w-12 transition-all duration-500 group-hover:w-full md:mt-4" />
                 <p className="mt-4 leading-relaxed text-muted-foreground md:mt-6">{p.d}</p>
+                <span className="mt-5 inline-block text-xs uppercase tracking-[0.2em] text-primary">Explore {p.t} →</span>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </section>
@@ -151,6 +149,25 @@ function Index() {
         </ol>
       </section>
 
+      {/* Video */}
+      <section id="watch" className="relative z-10 mx-auto max-w-5xl px-5 py-14 sm:px-6 md:py-28">
+        <div className="reveal text-center">
+          <p className="text-xs uppercase tracking-[0.3em] sm:text-sm sm:tracking-[0.4em] text-primary">Exclusive video</p>
+          <h2 className="mt-4 text-3xl font-bold sm:text-4xl md:text-5xl">Watch the F3 experience</h2>
+          <p className="mx-auto mt-4 max-w-lg text-muted-foreground">Unlock the full session for just $1 and bring the F3 energy home.</p>
+        </div>
+        <div className="reveal relative mt-10 aspect-video overflow-hidden border border-primary glow-gold">
+          <img src={crowdImg} alt="" className="absolute inset-0 h-full w-full object-cover blur-sm" />
+          <div className="absolute inset-0 bg-background/70" />
+          <div className="relative flex h-full flex-col items-center justify-center gap-5 p-6 text-center">
+            <span className="bg-gold flex h-16 w-16 items-center justify-center rounded-full text-primary-foreground sm:h-20 sm:w-20"><Play className="ml-1 h-8 w-8" /></span>
+            <button type="button" disabled className="flex items-center gap-2 border border-primary px-6 py-3 text-xs uppercase tracking-[0.2em] text-primary sm:text-sm">
+              <Lock className="h-4 w-4" /> Unlock for $1 — coming soon
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section id="join" className="relative z-10 px-5 pb-14 sm:px-6 md:pb-28">
         <div className="reveal glow-gold mx-auto max-w-4xl border border-primary bg-card p-8 text-center sm:p-12 md:p-20">
@@ -162,9 +179,7 @@ function Index() {
         </div>
       </section>
 
-      <footer className="relative z-10 border-t border-border py-10 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} F3 · Fitness · Finance · Faith
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
