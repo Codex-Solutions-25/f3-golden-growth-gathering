@@ -1,12 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
-import { Lock, Play } from "lucide-react";
+import { VideoEmbed } from "@/components/VideoEmbed";
 import { useEffect } from "react";
 import logo from "@/assets/f3-logo.png.asset.json";
 import fitnessImg from "@/assets/pillar-fitness.jpg";
 import financeImg from "@/assets/pillar-finance.jpg";
 import faithImg from "@/assets/pillar-faith.jpg";
 import crowdImg from "@/assets/event-crowd.jpg";
+
+/** Paste your YouTube video id here (the part after youtu.be/ or v=). */
+const YOUTUBE_ID = "";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -152,19 +155,14 @@ function Index() {
       {/* Video */}
       <section id="watch" className="relative z-10 mx-auto max-w-5xl px-5 py-14 sm:px-6 md:py-28">
         <div className="reveal text-center">
-          <p className="text-xs uppercase tracking-[0.3em] sm:text-sm sm:tracking-[0.4em] text-primary">Exclusive video</p>
+          <p className="text-xs uppercase tracking-[0.3em] sm:text-sm sm:tracking-[0.4em] text-primary">Free to watch</p>
           <h2 className="mt-4 text-3xl font-bold sm:text-4xl md:text-5xl">Watch the F3 experience</h2>
-          <p className="mx-auto mt-4 max-w-lg text-muted-foreground">Unlock the full session for just $1 and bring the F3 energy home.</p>
+          <p className="mx-auto mt-4 max-w-lg text-muted-foreground">The full session, open to everyone. Press play and bring the F3 energy home.</p>
         </div>
         <div className="reveal relative mt-10 aspect-video overflow-hidden border border-primary glow-gold">
-          <img src={crowdImg} alt="" className="absolute inset-0 h-full w-full object-cover blur-sm" />
+          <img src={crowdImg} alt="" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-background/70" />
-          <div className="relative flex h-full flex-col items-center justify-center gap-5 p-6 text-center">
-            <span className="bg-gold flex h-16 w-16 items-center justify-center rounded-full text-primary-foreground sm:h-20 sm:w-20"><Play className="ml-1 h-8 w-8" /></span>
-            <button type="button" disabled className="flex items-center gap-2 border border-primary px-6 py-3 text-xs uppercase tracking-[0.2em] text-primary sm:text-sm">
-              <Lock className="h-4 w-4" /> Unlock for $1 — coming soon
-            </button>
-          </div>
+          <VideoEmbed youtubeId={YOUTUBE_ID} title="F3 — full session" />
         </div>
       </section>
 
