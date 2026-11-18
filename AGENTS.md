@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Embedded video goes through `src/components/VideoEmbed.tsx`, which takes a YouTube id and only mounts the player after the visitor presses play, so pages load without pulling YouTube scripts; the id itself lives in the calling route's constant, not inside the component.
