@@ -79,3 +79,17 @@
 .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { *, .reveal { animation: none !important; transition: none !important; opacity: 1; transform: none; } .intro-overlay { display: none; } }
+
+.gallery-collage { grid-auto-flow: dense; grid-auto-rows: 176px; }
+.gallery-item { height: 176px; }
+.gallery-item.row-span-2 { height: 364px; }
+@media (min-width: 640px) {
+  .gallery-collage { grid-auto-rows: 220px; }
+  .gallery-item { height: 220px; }
+  .gallery-item.row-span-2 { height: 452px; }
+}
+@media (min-width: 768px) {
+  .gallery-collage { grid-auto-rows: 250px; }
+  .gallery-item { height: 250px; }
+  .gallery-item.row-span-2 { height: 512px; }
+}

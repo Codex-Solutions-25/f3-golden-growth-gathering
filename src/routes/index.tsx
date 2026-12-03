@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { VideoEmbed } from "@/components/VideoEmbed";
 import { useEffect } from "react";
-import logo from "@/assets/f3-logo.png.asset.json";
+import logo from "@/assets/logo.png";
 import fitnessImg from "@/assets/pillar-fitness.jpg";
 import financeImg from "@/assets/pillar-finance.jpg";
 import faithImg from "@/assets/pillar-faith.jpg";
@@ -52,7 +52,7 @@ function Index() {
     <main className="relative overflow-hidden">
       {/* Intro */}
       <div className="intro-overlay fixed inset-0 z-50 flex items-center justify-center bg-background">
-        <img src={logo.url} alt="" className="intro-logo w-48 md:w-64" />
+        <img src={logo} alt="" className="intro-logo w-48 md:w-64" />
       </div>
 
       {/* Sparks */}
@@ -69,11 +69,11 @@ function Index() {
       <SiteHeader />
 
       {/* Hero */}
-      <section className="relative z-10 mx-auto grid min-h-[80svh] max-w-6xl items-center gap-12 px-6 py-12 md:py-0 md:grid-cols-2">
+      <section className="relative z-10 mx-auto grid min-h-[calc(100svh-4rem)] max-w-6xl items-center gap-12 px-5 py-10 sm:px-6 md:min-h-[80svh] md:py-0 md:grid-cols-2">
         <div className="relative">
           <div aria-hidden className="absolute -inset-x-6 -top-24 bottom-0 -z-10 md:hidden">
             <img src={crowdImg} alt="" className="h-full w-full object-cover opacity-30" />
-            <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/70 to-background" />
+            <div className="absolute inset-0 bg-linear-to-b from-background/40 via-background/70 to-background" />
           </div>
           <p className="rise text-xs uppercase tracking-[0.3em] sm:text-sm sm:tracking-[0.4em] text-primary" style={{ animationDelay: "2.3s" }}>A recurring movement</p>
           <h1 className="rise mt-6 text-[2.75rem] font-black leading-tight sm:text-6xl md:text-7xl" style={{ animationDelay: "2.45s" }}>
@@ -87,14 +87,14 @@ function Index() {
               <span key={w} className="border border-border px-3 py-1 text-xs uppercase tracking-[0.2em] text-primary">{w}</span>
             ))}
           </div>
-          <div className="rise mt-10 flex flex-wrap gap-4" style={{ animationDelay: "2.75s" }}>
-            <a href="#join" className="bg-gold glow-gold px-6 py-4 text-xs font-semibold sm:px-8 sm:text-sm uppercase tracking-[0.2em] text-primary-foreground transition hover:scale-105">Reserve your spot</a>
-            <a href="#pillars" className="border border-border px-6 py-4 text-xs sm:px-8 sm:text-sm uppercase tracking-[0.2em] transition hover:border-primary hover:text-primary">Discover more</a>
+          <div className="rise mt-10 grid w-full gap-3 sm:flex sm:flex-wrap" style={{ animationDelay: "2.75s" }}>
+            <a href="#join" className="bg-gold glow-gold px-6 py-4 text-center text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground transition hover:scale-[1.02] sm:w-auto sm:px-8 sm:text-sm">Reserve your spot</a>
+            <a href="#pillars" className="border border-border px-6 py-4 text-center text-xs uppercase tracking-[0.2em] transition hover:border-primary hover:text-primary sm:w-auto sm:px-8 sm:text-sm">Discover more</a>
           </div>
         </div>
         <div className="relative hidden justify-center md:flex">
           <div className="absolute inset-10 rounded-full bg-primary/20 blur-3xl" />
-          <img src={logo.url} alt="F3 gold lightning logo" className="float relative w-full max-w-md drop-shadow-2xl" />
+          <img src={logo} alt="F3 gold lightning logo" className="float relative w-full max-w-md drop-shadow-2xl" />
         </div>
       </section>
 
@@ -107,9 +107,9 @@ function Index() {
         <div className="mt-16 grid gap-6 md:grid-cols-3">
           {pillars.map((p, i) => (
             <Link to={p.to} key={p.t} className="reveal group relative block overflow-hidden border border-border bg-card" style={{ transitionDelay: `${i * 120}ms` }}>
-              <div className="relative aspect-[4/3] overflow-hidden md:aspect-[4/5]">
+              <div className="relative aspect-4/3 overflow-hidden md:aspect-4/5">
                 <img src={p.img} alt={p.t} loading="lazy" width={896} height={1152} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-card via-card/30 to-transparent" />
                 <span className="text-gold absolute left-4 top-4 font-display text-4xl font-black md:left-6 md:top-6 md:text-5xl">{p.n}</span>
               </div>
               <div className="relative -mt-10 p-6 md:-mt-16 md:p-8">
